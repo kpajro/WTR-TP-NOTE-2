@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sondages Participant</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>Sondages en direct</h1>
+
+  <form id="login">
+    <input id="pseudo" placeholder="Votre pseudo">
+    <button>Se connecter</button>
+    <p id="login-error" class="error"></p>
+  </form>
+
+  <main id="app" hidden>
+    <p>Connecté en tant que <strong id="me"></strong> -> salle : <strong id="current-room">aucune</strong></p>
+    <div id="rooms"></div>
+
+    <section>
+      <h2>Présents</h2>
+      <ul id="members"></ul>
+    </section>
+
+    <section>
+      <h2>Sondage</h2>
+      <div id="poll">Aucun sondage</div>
+      <p id="vote-message"></p>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/participant.js"></script>
+</body>
+</html>

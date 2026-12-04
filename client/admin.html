@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sondages Animateur</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>Espace animateur</h1>
+
+  <form id="login">
+    <input id="token" type="password" placeholder="Token animateur">
+    <button>Accéder</button>
+    <p id="login-error" class="error"></p>
+  </form>
+
+  <main id="app" hidden>
+    <section>
+      <h2>Ouvrir un sondage</h2>
+      <form id="open-form">
+        <select id="room"></select>
+        <input id="question" placeholder="Question">
+        <input class="choice-input" placeholder="Choix 1">
+        <input class="choice-input" placeholder="Choix 2">
+        <input class="choice-input" placeholder="Choix 3 (optionnel)">
+        <input class="choice-input" placeholder="Choix 4 (optionnel)">
+        <button>Ouvrir</button>
+      </form>
+      <p id="message"></p>
+    </section>
+
+    <section>
+      <h2>Salles</h2>
+      <div id="rooms"></div>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/admin.js"></script>
+</body>
+</html>
