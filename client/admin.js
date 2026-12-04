@@ -36,6 +36,35 @@ $("login").addEventListener("submit", (e) => {
     }
     render()
   })
+
+  socket.on("poll:state", (state) => {
+    if (state) polls[state.poll.room] = state
+    render()
+  })
+
+  socket.on("admin:stats", (s) => {
+    stats = s
+    render()
+  })
+})
+
+$("open-form").addEventListener("submit", (e) => {
+  e.preventDefault()
+  const choices = [...document.querySelectorAll(".choice-input")].map((i) => i.value).filter((v) => v.trim())
+  socket.emit("poll:open", { room: $("room").value, question: $("question").value, choices }, (res) => {
+    showMessage(res, "le sondage est ouvert")
+  })
+})
+
+function closePoll(room) {
+  socket.emit("poll:close", room, (res) => showMessage(res, "Sondage clos"))
+}
+
+function showMessage(res, okText) {
+  $("message").textContent = res.ok ? okText : "Refusée : " + res.error
+  $("message").className = res.ok ? "ok" : "error"
+}
+
 function render() {
   const box = $("rooms")
   box.innerHTML = ""
