@@ -14,3 +14,22 @@ docker compose up --build -d
 
 Le token animateur est lu dans la variable d'environnement `ADMIN_TOKEN`
 **Token de test : `animateur-secret`** (valeur par défaut si aucun `.env` existe)
+
+## Avacement projet
+
+Les fonctionnalités
+
+F1
+F2
+F3
+F4
+F5
+F6
+F7
+F8
+F9
+F10
+
+Bonus:
+
+B3
